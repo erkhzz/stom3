@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura Dental - Элиталық Стоматология</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* АЙНЫМАЛЫЛАР (Элиталық түстер палитрасы) */
+        :root {
+            --bg-main: #FDFBF7; /* Жемчуг/Кілегей түс */
+            --text-main: #2A2826; /* Қою сұр/Қара */
+            --accent: #B38B59; /* Күңгірт алтын / Қоңырқай */
+            --accent-hover: #9A7548;
+            --white: #FFFFFF;
+            --border: #E8E3DD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            scroll-behavior: smooth;
+        }
+
+        /* НАВИГАЦИЯ */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-main);
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-main);
+            color: var(--white);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-main);
+        }
+
+        /* МОБИЛЬДІ МӘЗІР */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: var(--bg-main);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: 0.4s ease-in-out;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav a {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 5%;
+            font-size: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* БАСТЫ ЭКРАН (HERO) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 40px;
+        }
+
+        .hero p.subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 30px;
+            max-width: 900px;
+        }
+
+        .hero h1 i {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-solid {
+            background: var(--accent);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-solid:hover {
+            background: var(--accent-hover);
+        }
+
+        /* ҚЫЗМЕТТЕР (Журнал стилі) */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            border-top-color: var(--accent);
+        }
+
+        .service-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .service-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .service-item p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* МАМАНДАР */
+        .team-section {
+            background: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--bg-main);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .team-image i {
+            font-size: 80px;
+            color: #D5CEC4;
+        }
+
+        .team-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .team-card span {
+            color: var(--accent);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* БАЙЛАНЫС (Минималистік ақпарат) */
+        .contact-section {
+            background: var(--text-main);
+            color: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #A09E9C;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .info-lines {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+
+        .info-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.2rem;
+        }
+
+        /* АНИМАЦИЯЛАР */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === МОБИЛЬДІ ҚҰРЫЛҒЫЛАРҒА АРНАЛҒАН CSS === */
+        @media (max-width: 768px) {
+            .nav-links, .header-btn {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-solid, .btn-outline {
+                width: 100%;
+                padding: 18px; /* Басуға ыңғайлы болу үшін */
+            }
+            .section-padding {
+                padding: 70px 5%;
+            }
+            .info-line {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-tooth"></i> Aura
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">Клиника</a></li>
+            <li><a href="#services">Қызметтер</a></li>
+            <li><a href="#team">Мамандар</a></li>
+        </ul>
+        <a href="#contact" class="btn-outline header-btn">Байланыс</a>
+        <button class="hamburger" id="openMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="mobile-nav" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#about" class="menu-link">Клиника</a>
+        <a href="#services" class="menu-link">Қызметтер</a>
+        <a href="#team" class="menu-link">Мамандар</a>
+        <a href="#contact" class="menu-link">Байланыс</a>
+    </div>
+
+    <section class="hero" id="about">
+        <p class="subtitle fade-up">Элиталық стоматология</p>
+        <h1 class="fade-up">Өнер деңгейіндегі <i>мінсіз</i> күлкі.</h1>
+        <div class="hero-btns fade-up">
+            <button class="btn-solid" onclick="document.getElementById('contact').scrollIntoView();">Бізбен байланысу</button>
+            <a href="#services" class="btn-outline" style="text-align: center; display: flex; align-items: center; justify-content: center;">Қызметтер</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <div class="section-header fade-up">
+            <h2>Біздің бағыттар</h2>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-item fade-up">
+                <span class="service-number">01</span>
+                <h3>Эстетика</h3>
+                <p>Керамикалық винирлер және тіс пішінін мінсіз қалпына келтіру. Сіздің күлкіңіздің жаңа дизайны.</p>
+                <div class="service-price">180 000 ₸ бастап</div>
+            </div>
+            
+            <div class="service-item fade-up">
+                <span class="service-number">02</span>
+                <h3>Имплантация</h3>
+                <p>Швейцариялық және Кореялық премиум импланттар. Өмірлік кепілдікпен тіс қатарын толықтыру.</p>
+                <div class="service-price">150 000 ₸ бастап</div>
+            </div>
+
+            <div class="service-item fade-up">
+                <span class="service-number">03</span>
+                <h3>Ортодонтия</h3>
+                <p>Көрінбейтін элайнерлер (Invisalign) және сапфирлі брекеттер арқылы тістерді тегістеу.</p>
+                <div class="service-price">200 000 ₸ бастап</div>
+            </div>
+
+            <div class="service-item fade-up">
+                <span class="service-number">04</span>
+                <h3>Профилактика</h3>
+                <p>Микроскоппен тіс емдеу (эндодонтия) және лазерлік SPA тазалау процедуралары.</p>
+                <div class="service-price">25 000 ₸ бастап</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding team-section" id="team">
+        <div class="section-header fade-up">
+            <h2>Кәсіпқойлар</h2>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-card fade-up">
+                <div class="team-image">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>Тимур Асқаров</h3>
+                <span>Эстетикалық ортопед</span>
+            </div>
+            <div class="team-card fade-up">
+                <div class="team-image">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h3>Әнел Мұратқызы</h3>
+                <span>Дәрігер-ортодонт</span>
+            </div>
+            <div class="team-card fade-up">
+                <div class="team-image">
+                    <i class="fa-solid fa-user-nurse"></i>
+                </div>
+                <h3>Ілияс Бақытұлы</h3>
+                <span>Хирург-имплантолог</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info fade-up">
+                <h2>Байланыс</h2>
+                <p>Кездесуді жоспарлау үшін бізге қоңырау шалыңыз немесе клиникамызға келіңіз.</p>
+                
+                <div class="info-lines">
+                    <div class="info-line">
+                        <span style="color: var(--accent);">Мекен-жай</span>
+                        <span>Алматы, әл-Фараби даңғылы, 77/8</span>
+                    </div>
+                    <div class="info-line">
+                        <span style="color: var(--accent);">Уақыты</span>
+                        <span>Күн сайын 09:00 - 21:00</span>
+                    </div>
+                    <div class="info-line">
+                        <span style="color: var(--accent);">Телефон</span>
+                        <span>+7 (777) 000-11-22</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Анимациясы
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+            // Мобильді мәзір логикасы
+            const openBtn = document.getElementById('openMenu');
+            const closeBtn = document.getElementById('closeMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            openBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden'; // Скроллды тоқтату
+            });
+
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto'; // Скроллды қайта қосу
+            });
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
